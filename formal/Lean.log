@@ -1,0 +1,6 @@
+IntegerRotation.lean 5f8b0d4d5ad148ea10ce534bf95e30967f8dcdd5207e7d43a396c15922941738
+Refute54a7500adf96c4edeef54e32.lean 12e33d4535b8415e4fa9551584fcd9608e8b90dd908e057b067631706d37a950
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'AuditFC6.allMultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFC6.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean check passed for the rectangular family only.

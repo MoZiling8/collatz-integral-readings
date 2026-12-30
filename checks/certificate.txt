@@ -1,0 +1,11 @@
+FW -989 -9 2441 -477 503 2953 -2827 -1847 603
+BW -5623 -1360 5059 -3760 503 2953 7015 253 -5872
+FG -3072 -8140 -972 -7168 -4044 -4044 -768 -2700 -7600
+BG -972 -4773 -3072 -1701 -4044 -4044 324 -4800 -1125
+column totals over m / 49 1534925 0 -26326980 -13397805
+beta mod 18571 18375 forced factor of the weight modulus 379
+mask mismatch 3 6 694581
+mask mismatch 5 4 416749
+mask mismatch 7 1 297676
+d0 mod 2m 121567 minimum number of powers 1190700 rate denominator 8334900
+finite certificate OK

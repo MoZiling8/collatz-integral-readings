@@ -1,0 +1,8 @@
+literal paired words / primitive / single shifts 8190 8150 360456
+short arrays / reduced denominator one 2826 4
+broken coprimality / orthogonality, failures 3276 2822
+{'nonorthogonal': (3, 1, (-1,)), 'noncoprime': (3, 1, (-1, -1, 1))}
+actual table / reduced-modulus projections 10
+gate words / rotations / imprimitive controls 10392 840 8
+direct gate enumeration including odd composite lengths 43688
+weight-filter counts 35

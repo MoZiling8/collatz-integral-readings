@@ -1,0 +1,4 @@
+Pinned Lean to manuscript: 63 slots and 36 evaluations agree.
+Four aggregate values and the modulus-18571 test agree.
+Exact d0 bit length 4167439 ; gcd(2m,11d0)=1
+Arithmetic checks passed.

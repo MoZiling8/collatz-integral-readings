@@ -1,0 +1,517 @@
+% Public research preprint. Compile three times with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=156mm,textheight=240mm,centering,headsep=7mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\source}{\texttt{nero-oss}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\EE}{\mathcal E}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdfauthor={MoZiling8},pdftitle={Integral first-order readings on exponentially many nonintegral Collatz cycles}}
+\begin{document}
+\title[Integral readings on nonintegral Collatz cycles]{Integral first-order readings on exponentially\\ many nonintegral Collatz cycles}
+\author{MoZiling8}
+\date{December 30, 2026. Research preprint, v1.0.0}
+\begin{abstract}
+The counterexample of nero-oss disproves single-tag detection for
+rational Collatz cycles. We retain the nine local patterns and
+the correlation identity of nero-oss and vary the auxiliary sign word. The reduced denominator of all
+first-order readings depends only on the length and weight of the
+auxiliary word. We compute it by a congruence with fixed modulus.
+On a sequence of periods $n$ this gives at least
+$2^{n/(8\,334\,900)-o(n)}$ primitive cycles up to rotation, each
+nonintegral with all readings integral. For a two-run subfamily we
+also determine the least number of powers in a cyclic factorization
+with sublinear total length of bases and connectors. It is
+$1\,190\,700$ for this family.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+
+On rationals with odd denominator, write $s(z)\in\{0,1\}$ for
+the residue modulo two. The shortcut Collatz map takes $z$ to
+$(3^{s(z)}z+s(z))/2$. For a positive rational cycle $(z_i)$ of
+least period $n$, put $s_i=s(z_i)$ and read subscripts cyclically.
+Its first-order readings are
+\[
+ R=\sum_{i=0}^{n-1}z_i,\qquad
+ R_t=\sum_{i=0}^{n-1}z_i s_{i+t}\quad(0\le t<n).
+\]
+Write $Q$ for the common reduced denominator of the states,
+$Q_0=\den R$ and $Q_1=\lcm(Q_0,\den R_0,\ldots,\den R_{n-1})$.
+Problem FC6 of \cite{FC} asked whether $Q>1$ forces $Q_1>1$.
+The accepted Lean proof of \source\ \cite{Nero} gives a counterexample.
+We ask how many such cycles the same table produces.
+
+Let $\EE(n)$ count cycles up to rotation with $Q>1$ and $Q_1=1$.
+Throughout set
+\begin{equation}\label{eq:constants}
+ m=6075\cdot49=297675,\quad B=4^{7m}+3^{7m},\quad d_0=B/2401.
+\end{equation}
+We verify below that $d_0$ is an odd integer prime to $m$.
+
+\begin{theorem}\label{th:many}
+Let $q$ run through the positive integers prime to $2m$. Put
+$d=qd_0$, $N=11d$ and $n=28mN$. There is an explicit integer
+$D_*$ with $379\mid D_*\mid d_0$, independent of $q$, for which
+the construction below gives
+\[
+ (1+o(1))\,\frac{2^N}{D_*N}
+\]
+distinct cycles counted by $\EE(n)$ as $q\to\infty$. In particular,
+\[
+ \limsup_{n\to\infty}\frac{\log_2(1+\EE(n))}{n}
+ \ \ge\ \frac{1}{28m}=\frac{1}{8\,334\,900}.
+\]
+\end{theorem}
+
+We also consider the factorization model of \cite{Five}. Allow cyclic
+rotation of a binary word before writing
+\begin{equation}\label{eq:cost}
+ s=U_1^{a_1}E_1\cdots U_\ell^{a_\ell}E_\ell,\qquad
+ \cost=\sum_{j=1}^{\ell}(|U_j|+|E_j|).
+\end{equation}
+Each $U_j$ is nonempty, $a_j\ge1$ is integral and each connector
+$E_j$ may be empty. The cost is in bits. Even identical bases in
+different positions are charged separately. All data except $\ell$
+may vary along a sequence.
+
+\begin{theorem}\label{th:blocks}
+For every $q$ of Theorem~\ref{th:many}, a particular cycle counted by
+$\EE(n)$ comes from the sign word consisting of $6d$ pluses followed
+by $5d$ minuses. On this sequence the least fixed $\ell$ allowing
+$\cost=o(n)$ is $4m=1\,190\,700$. More precisely, $4m$ powers suffice
+with $\cost<224m^2$, whereas every decomposition with $\ell<4m$ satisfies
+\[
+                 (28m+1)\cost>70d .
+\]
+\end{theorem}
+
+A single example cannot decide an asymptotic question about~\eqref{eq:cost}.
+Theorem~\ref{th:blocks} rules out extending the lower bound
+$\liminf(\log_2 Q_1)/n\ge 1/\ell$ of \cite{Five} from $\ell\le5$
+to every fixed $\ell$. It does not identify the smallest possible
+$\ell$ across all families. For the state denominator on this sequence,
+\cite[Theorem~1]{State} gives $\liminf(\log_2 Q)/n\ge 1/(4m)$.
+
+\subsection*{Attribution and related work}
+The first counterexample, the nine patterns, their correlation
+identity, the use of a further period and the mask for proving
+primitivity are due to \source\ \cite{Nero}. The case $q=1$ of
+Theorem~\ref{th:blocks} is that example. In particular, the algebra
+which removes the autocorrelation of the auxiliary word is already
+present in the lemmas \texttt{mixCore} and \texttt{mixCorr} of \cite{Nero}.
+Our use of multiples of $d_0$ is a short consequence of that mechanism.
+The results here concern the exact remaining denominator, the number
+of primitive cycles after rotations are identified, and the minimum
+in~\eqref{eq:cost}.
+
+Rational cycle coding goes back to Lagarias \cite{Lag}.
+The product formula for complementary pairs was given in
+\cite{Run,Count}. The upper bounds on exceptional proportions in
+\cite{Count} permit exponentially many exceptions. Our count is a
+lower bound for that problem. Counting aperiodic necklaces by weight
+is classical \cite{RS}. A related string problem minimizes the number
+of repetitions, allowing a partial last copy in each repetition
+\cite{Rep}. Here the cost of all bases and the arbitrary connectors
+is essential.
+
+\section{The paired-word formula}
+
+We recall the reduction, with the sign convention of \cite{Nero}.
+Given $e_j\in\{1,-1\}$ with $e_{j+h}=-e_j$, encode each positive
+sign by $10$ and each negative sign by $01$ over $2h$ signs.
+This gives $4h$ bits of weight $2h$. It determines a unique positive
+rational cycle, possibly read repeatedly. Indeed the map over one lap
+is affine with slope $3^{2h}/2^{4h}<1$ and positive constant term.
+Its fixed point has denominator dividing $2^{4h}-3^{2h}$.
+The same holds for each rotation. Reducing
+$2z_{i+1}=3^{s_i}z_i+s_i$ modulo two recovers each bit.
+The denominators are equal since they are prime to six.
+
+\begin{lemma}\label{le:pair}
+Put $A=4^h+3^h$ and
+\[
+ P=\sum_{j<h}e_j4^j3^{h-1-j},\qquad
+ P^*=\sum_{j<h}e_j3^j4^{h-1-j}.
+\]
+Using all $4h$ bits for the readings gives
+\[
+ Q=\frac{A}{\gcd(A,P)}>1,\qquad
+ Q_0=Q_1=\frac{A}{\gcd(A,PP^*)}.
+\]
+\end{lemma}
+\begin{proof}
+For $X_j=2z_{2j}-3$, the two-bit map gives
+$4X_{j+1}=3X_j-e_j$. Periodicity implies $X_{j+h}=-X_j$,
+so $X_0=P/A$. The integer $P$ is odd with
+$|P|\le 4^h-3^h<A$. Centering preserves the odd denominator.
+
+Modulo $Q$ normalize $Qz_i$ by the unit $Qz_0$.
+Writing $r=3/4$ gives successive weights $r^j$ and
+$(1+e_j/2)r^j$ in pair $j$, with $r^h=-1$. Put
+$S=\sum_{j<h}r^je_j=4^{1-h}P^*$. Pairing blocks $j$ and $j+h$
+gives total weight $S$. At shift $2l$ the combined tagged
+contribution is $r^je_j/2$ and at shift $2l+1$ it is
+$r^j(e_j/2-e_{j+l}+e_{j+l+1})$.
+Since $r^je_j$ has period $h$, the corresponding sums are
+$S/2$ and $(1/2-r^{-l}+r^{-l-1})S$.
+Thus any multiplier clearing the total clears every tagged sum.
+This gives $Q_1=Q_0=Q/\gcd(Q,P^*)$, as claimed.
+\end{proof}
+
+\section{The fixed table and a variable sign word}
+
+Take an odd $N>1$ prime to $m$. Let $b=(b_i)_{i\bmod N}$ be any
+word on $\{1,-1\}$, called the gate as in \cite{Nero}, and write
+$k=\#\{i:b_i=1\}$. Set $h=7mN$. For $i\bmod m$, use
+$i\bmod6075$ and $i\bmod49$ as coordinates in a rectangle.
+Partition these coordinates in order from zero into rows of sizes
+$(1325,2401,2349)$ and columns of sizes $(19,7,23)$. The cells are
+numbered $0$ through $8$ in row-major order.
+
+In Table~\ref{tab:seed} each entry of a pattern specifies
+$G_i[t]+b_i W_i[t]$ for the indicated cell. Columns within a pattern
+start at $t=0$. A symbol $+$ or $-$ means $b_i$ or $-b_i$,
+respectively. The digits $1$ and $\bar 1$ denote constants $1$ and $-1$.
+In particular, exactly one of $G_i[t]$ and $W_i[t]$ is nonzero.
+Define
+\begin{equation}\label{eq:stream}
+ e_{7i+t}=(-1)^i(G_i[t]+b_iW_i[t]),\qquad 0\le t<7.
+\end{equation}
+Since $mN$ is odd, $e_{j+h}=-e_j$.
+
+For $Z=G,W$ define the two integer evaluations
+\[
+ f_Z(i)=\sum_{t=0}^6 Z_i[t]3^{6-t}4^t,\qquad
+ g_Z(i)=\sum_{t=0}^6 Z_i[t]4^{6-t}3^t .
+\]
+Use $F_Z(X)=\sum_{i<m}f_Z(i)X^i$ and
+$H_Z(X)=\sum_{i<m}g_Z(i)X^i$.
+
+\begin{table}[ht]
+\caption{Patterns of \source\ \cite{Nero}, recoded with evaluations.}
+\label{tab:seed}
+% Adapted notation and recomputed evaluations from the construction of
+% nero-oss, FC6, 31c79584829ceaf49973de05c7dfaeb0206c973e, lines 543--576.
+% https://www.apache.org/licenses/LICENSE-2.0
+\centering
+\small
+\begin{tabular}{c@{\quad}*{7}{c}@{\qquad}rrrr}
+\toprule
+Cell & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $f_W$ & $g_W$ & $f_G$ & $g_G$\\
+\midrule
+$0$ &${-}$ & ${+}$ & ${-}$ & ${-}$ & ${-}$ & $\bar1$ & ${+}$&$-989$&$-5623$&$-3072$&$-972$\\
+$1$ &${-}$ & $\bar1$ & ${+}$ & ${+}$ & ${-}$ & $\bar1$ & $\bar1$&$-9$&$-1360$&$-8140$&$-4773$\\
+$2$ &${+}$ & $\bar1$ & ${-}$ & ${+}$ & ${+}$ & ${+}$ & ${-}$&$2441$&$5059$&$-972$&$-3072$\\
+$3$ &${-}$ & ${+}$ & ${-}$ & ${-}$ & ${+}$ & $\bar1$ & $\bar1$&$-477$&$-3760$&$-7168$&$-1701$\\
+$4$ &${-}$ & $\bar1$ & ${+}$ & ${+}$ & ${+}$ & $\bar1$ & ${-}$&$503$&$503$&$-4044$&$-4044$\\
+$5$ &${+}$ & $\bar1$ & ${-}$ & ${+}$ & ${-}$ & $\bar1$ & ${+}$&$2953$&$2953$&$-4044$&$-4044$\\
+$6$ &${+}$ & ${+}$ & ${+}$ & ${-}$ & $1$ & $\bar1$ & ${-}$&$-2827$&$7015$&$-768$&$324$\\
+$7$ &${+}$ & $\bar1$ & ${-}$ & $\bar1$ & ${-}$ & ${-}$ & ${+}$&$-1847$&$253$&$-2700$&$-4800$\\
+$8$ &${-}$ & ${-}$ & $1$ & $\bar1$ & ${+}$ & $\bar1$ & $\bar1$&$603$&$-5872$&$-7600$&$-1125$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Table identities of \source]\label{le:table}
+For every integer $s$,
+\begin{equation}\label{eq:zero}
+                 \sum_{i\bmod m}f_W(i+s)g_W(i)=0.
+\end{equation}
+Moreover, $(F_W(1),H_W(1),F_G(1),H_G(1))$ equals
+$49(1534925,0,-26326980,-13397805)$.
+\end{lemma}
+\begin{proof}
+Every mixed rectangular difference of $f_W$ is zero, so it is
+a sum of a row function and a column function. Each row of $g_W$
+has sum zero with the column sizes as weights, and each column
+has sum zero with the row sizes as weights. The coordinates are
+independent since $\gcd(6075,49)=1$. A shift separately translates
+them. Summing each part of $f_W(i+s)$ against $g_W(i)$ proves
+\eqref{eq:zero}. The four totals follow by multiplying each entry
+by the product of its row and column sizes.
+\end{proof}
+
+\section{An exact denominator with fixed modulus}
+
+All evaluations below use $x=-(4/3)^7$. We may reduce fractions
+with denominators supported on $2,3$ modulo $A$ or $B$. In
+$\Z/B\Z$ define
+\begin{align*}
+ \alpha&=F_G(x)H_G(x^{-1}),\\
+ \beta&=F_G(x)H_W(x^{-1})+F_W(x)H_G(x^{-1}).
+\end{align*}
+Gcds with $B$ are independent of the chosen integer representatives.
+
+\begin{theorem}\label{th:transfer}
+For every gate as above the denominator computed over $28mN$ bits is
+\begin{equation}\label{eq:transfer}
+ Q_1=\frac{B}{\gcd\bigl(B,N\alpha+(2k-N)\beta\bigr)}.
+\end{equation}
+For $N$ divisible by $d_0$ this is $D_*/\gcd(D_*,k)$, where
+\[
+                    D_*=\frac{B}{\gcd(B,\beta)},\qquad
+                    379\mid D_*\mid d_0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Set $u_i=f_G(i)+b_i f_W(i)$ and $v_i=g_G(i)+b_i g_W(i)$, both
+periodic modulo $mN$. Grouping the terms of Lemma~\ref{le:pair}
+in sevens gives
+\[
+ P=3^{h-7}\sum_{i<mN}u_i x^i,\qquad
+ P^*=4^{h-7}\sum_{i<mN}v_i x^{-i}.
+\]
+We have $x^{mN}=1\bmod A$. Hence up to a unit the product is
+$\sum_{s<mN}c_s x^s$ modulo $A$, with
+$c_s=\sum_{i\bmod mN}u_{i+s}v_i$. For $Y,Z\in\{G,W\}$ put
+$C_{YZ}(s)=\sum_{i\bmod m} f_Y(i+s)g_Z(i)$.
+The Chinese remainder theorem separates $i\bmod m$ from $i\bmod N$.
+The term multiplying $\sum_{i\bmod N}b_{i+s}b_i$ is $C_{WW}(s)=0$.
+The rest is
+\begin{equation}\label{eq:corr}
+ c_s=N C_{GG}(s)+(2k-N)(C_{GW}(s)+C_{WG}(s)).
+\end{equation}
+In particular $c_s$ has period $m$, regardless of the order of the gate.
+
+Put $T=\sum_{s<m}c_s x^s$. Splitting the full sum into $N$ copies
+gives $T\sum_{j<N}x^{mj}$. Since $m,N$ are odd, the exact rational
+identity
+\begin{equation}\label{eq:geometric}
+ \sum_{j<N}x^{mj}=\frac{1-x^{mN}}{1-x^m}
+              =3^{-7m(N-1)}\frac{A}{B}
+\end{equation}
+holds, with $B\mid A$. Thus $PP^*$ is congruent to a unit times
+$(A/B)T$ modulo $A$. For any positive integer $a$ this implies
+\[
+                   A\mid aPP^* \quad\Longleftrightarrow\quad B\mid aT .
+\]
+Here one may first clear the powers of 2 and 3 and then cancel
+the common integer factor $A/B$ from the divisibility. No coprimality
+between $B$ and $A/B$ is required. Modulo $B$ we have $x^m=1$,
+so~\eqref{eq:corr} gives $T=N\alpha+(2k-N)\beta$. Taking the
+least $a$ proves~\eqref{eq:transfer}.
+
+Direct reduction gives
+\[
+ B\bmod(2401\cdot2m)=2401\cdot121567,\qquad
+ \gcd(121567,2m)=1.
+\]
+This uses only modular powering. Since $4^7+3^7=49\cdot379$,
+$x^{\pm1}=1\bmod49$. Lemma~\ref{le:table} makes both
+$\alpha$ and $\beta$ zero modulo $2401$. If $d_0\mid N$,
+then $T=2k\beta\bmod B$, proving the reduced formula since $B$
+is odd. In particular $D_*\mid d_0$.
+Finally, $18571=4^7+3^7$ divides $B$ and $x=1\bmod18571$.
+The same four totals give $\beta=18375\bmod18571$.
+As $\gcd(18375,18571)=49$, the additive order of this projection
+of $\beta$ is 379. It divides $D_*$.
+\end{proof}
+
+\section{Least periods and counting up to rotation}
+
+\begin{lemma}\label{le:neck}
+For primitive gates of length $N>1$ with $\gcd(N,2m)=1$, the
+encoded binary words have least period $28mN$. Two such words
+are rotations precisely when their gates are rotations.
+\end{lemma}
+\begin{proof}
+Let $J(7i+t)$ be the indicator of $W_i[t]=0$. As in \cite{Nero},
+$J$ can be recovered from the sign sequence by testing for constancy
+under repeated steps of $14m$ sign positions. Those steps preserve
+the table and the alternating sign, and run through all residues
+of the gate. A primitive gate of length greater than one takes both
+values. The mask $J$ has period $7m=3^5 5^2 7^3$. For the three
+possible prime divisors $p=3,5,7$, a shift of $7m/p$ changes the
+mask at position $6,4,1$, respectively, from zero to one. Any
+smaller least period would divide one of these shifts.
+
+\pagebreak[4]
+A translation taking one sign sequence to another therefore has
+length $7mj$ for some integer $j$. At a constant slot we see that
+$mj$ must be even. At the first slot of every group, $W_i[0]$
+is nonzero, so the gates agree after translation by $mj$. Conversely,
+every translation of the gate is realized by some even $j$ because
+$\gcd(2m,N)=1$. For a period of a single sign sequence we need
+$N\mid mj$, hence $2N\mid j$. Its least period is $14mN$.
+
+An odd translation between paired binary words would force both
+alignments to consist of complementary pairs. The bits would
+alternate throughout, making the signs constant. This contradicts
+the half-period sign reversal. Even translations give exactly the
+sign translations, proving both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:many}]
+For the stated $N$, we have $\gcd(2m,N)=1$ since
+$\gcd(11,2m)=1$. By Theorem~\ref{th:transfer}, exactly the gates
+with $D_*\mid k$ give integral readings over the prescribed length.
+By Lemma~\ref{le:neck}, each primitive gate necklace gives one cycle
+of the required least period, and different necklaces give different
+cycles. The state denominator exceeds one by Lemma~\ref{le:pair}.
+
+For completeness, the exact number counted this way is
+\[
+ \frac1N\sum_{\substack{0\le k\le N\\D_*\mid k}}
+          \sum_{a\mid\gcd(N,k)}\mu(a)\binom{N/a}{k/a}.
+\]
+Indeed, $a$-fold repetitions at weight $k$ are counted by
+$\binom{N/a}{k/a}$ when $a$ divides both $N$ and $k$. Inversion
+removes proper powers and each remaining orbit has size $N$.
+
+For the asymptotic, let $\zeta$ be a primitive $D_*$-th root of
+unity. Before imposing primitivity, the number of gates is
+\[
+ \frac1{D_*}\sum_{j=0}^{D_*-1}(1+\zeta^j)^N
+  =\frac{2^N}{D_*}+O(\rho^N),\qquad
+ \rho=2\cos(\pi/D_*)<2.
+\]
+There are at most $N2^{N/3}$ imprimitive words since $N$ is odd.
+Now $D_*$ is fixed. Subtracting the imprimitive words in this count
+and dividing by $N$ proves the assertion. The progression
+$q=1+2ma$, $a\ge0$, already provides unbounded lengths.
+\end{proof}
+
+\section{The minimum number of powers}
+
+The following observation allows a power to begin or end within
+an encoded pair. No bound on the exponent of a power is needed.
+
+\begin{lemma}\label{le:markers}
+Mark $R$ positions in a cyclic binary word $s$. Suppose successive
+marks have cyclic spacing at least $L$. For positive integers $T,c$,
+assume that every mark $x$ satisfies
+\[
+                  s_x\ne s_{x+Tp}\qquad(1\le p\le c).
+\]
+If $(T+1)c\le L$, every factorization~\eqref{eq:cost} of cost
+at most $c$ has at least $R$ powers.
+\end{lemma}
+\begin{proof}
+Cut at the start of the chosen factorization. Two marks $x<y$
+in the same piece $U^bE$ would have $y-x\ge L$. Put $p=|U|$.
+Then $x+Tp+|E|\le y$, so both $x$ and $x+Tp$ lie in $U^b$.
+Periodicity gives equal bits, a contradiction. Each piece thus
+contains at most one mark, even if the mark is in the connector.
+\end{proof}
+
+\pagebreak[4]
+\begin{proof}[Proof of Theorem~\ref{th:blocks}]
+Use the gate $b=(+)^{6d}(-)^{5d}$ of length $N=11d$. There is a
+unique cyclic transition from minus to plus, so $b$ is primitive.
+As $D_*\mid d_0\mid d$, the weight $6d$ is divisible by $D_*$.
+Theorem~\ref{th:transfer} and Lemma~\ref{le:neck} give the claimed
+cycle.
+
+There are $2mN$ groups of seven signs in the full binary period.
+The gate makes $2m$ circuits, with $4m$ constant intervals altogether.
+Within each interval the table and alternating sign repeat every
+$2m$ groups, so $T=28m$ bits form a period. Each interval is longer
+than $T$ since $d\ge d_0>2m$. Take full copies of a $T$-bit base
+and put the remaining fewer than $T$ bits into the connector. This
+costs less than $4m\cdot 2T=224m^2$.
+
+Mark the first bit of the group immediately before each change of
+the gate. Successive marks are separated by at least $70d$ bits.
+Suppose $(T+1)\cost\le70d$. For $1\le p\le\cost$, moving $Tp$
+bits from a mark advances $2mp$ groups, with $1\le2mp<5d$.
+It crosses exactly the indicated change. The table position and
+alternating sign agree, and the first slot depends on the gate
+in every cell. Thus the first bit changes. Lemma~\ref{le:markers}
+with $c=\cost$ forces $\ell\ge4m$. Finally $n=308md$,
+so the asserted finite lower bound for $\ell<4m$ excludes
+$\cost=o(n)$ along every unbounded subsequence.
+\end{proof}
+
+\subsection*{Scope and verification}
+The fixed number $4m$ concerns the rectangular gates just used.
+The exponential count allows arbitrary primitive gates satisfying
+a weight congruence. It does not place all the counted words in
+the same factorization class. The examples have nonintegral states
+and leave the positive integer Collatz conjecture untouched.
+
+The accompanying program recomputes Table~\ref{tab:seed}, the mask
+witnesses and the small congruences. Separate checks compare the
+readings with literal rotation sums and test factorizations on
+smaller words. A local Lean extension of \cite{Nero} verifies the
+rectangular infinite family and unboundedness. A separate Lean check
+verifies the marker lemma and its numerical implication given the
+spacing and disagreement hypotheses. The general denominator theorem,
+the rotation count and the application of the marker hypotheses
+are proved above without a claim of full formalization.
+
+\subsection*{Human and AI contributions}
+MoZiling8 chose the research direction and requested the audit,
+prior-work review and publication. This work was primarily generated
+by AI. OpenAI Codex (GPT-6) developed the extensions, wrote and ran
+the checks, searched the literature and drafted the text. The original
+counterexample is due to \source\ \cite{Nero}. The same AI system
+performed the internal checks. No independent human verification or
+peer review is claimed. The \href{https://github.com/MoZiling8/collatz-integral-readings/releases/tag/v1.0.0}{verification package}
+includes the code, attribution and scope of the Lean checks.
+
+\begin{thebibliography}{99}
+\bibitem{FC}
+Esythium, \emph{Collatz, fourth collection},
+\href{https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md}{single-tag question FC6},
+GitHub revision \texttt{81383d9} (2026).
+
+\bibitem{Rep}
+H. Inoue, Y. Matsuoka, Y. Nakashima, S. Inenaga, H. Bannai and
+M. Takeda, \emph{Factorizing strings into repetitions},
+\href{https://doi.org/10.1007/s00224-022-10070-3}{Theory Comput. Syst.
+\textbf{66} (2022), 484--501}.
+
+\bibitem{Lag}
+J. C. Lagarias, \emph{The set of rational cycles for the $3x+1$ problem},
+\href{https://doi.org/10.4064/aa-56-1-33-53}{Acta Arith.
+\textbf{56} (1990), 33--53}.
+
+\bibitem{State}
+MoZiling8, \emph{Denominator exponents for rational Collatz cycles
+with repeated blocks},
+\href{https://hexagonmath.org/abs/2612.09579v1}{Hexagon 2612.09579v1} (2026).
+
+\bibitem{Five}
+MoZiling8, \emph{First-order parity observations of rational Collatz
+cycles with at most five repeated blocks},
+\href{https://hexagonmath.org/abs/2612.10060v1}{Hexagon 2612.10060v1} (2026).
+
+\bibitem{Run}
+MoZiling8, \emph{Run lengths and the denominator of parity
+observations on paired rational Collatz cycles},
+\href{https://hexagonmath.org/abs/2612.10385v1}{Hexagon 2612.10385v1} (2026).
+
+\bibitem{Count}
+MoZiling8, \emph{Small denominators of parity observations on rational
+Collatz cycles},
+\href{https://hexagonmath.org/abs/2612.10578v1}{Hexagon 2612.10578v1} (2026).
+
+\bibitem{Nero}
+\source, \emph{Failure of single-tag detection for primitive words},
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/31c79584829ceaf49973de05c7dfaeb0206c973e/lean/Conjectures/Cuts/Refute54a7500adf96c4edeef54e32.lean}{Lean proof at GitHub revision \texttt{31c7958}},
+especially lines 543--576, 815--842, 917--943, 1200--1225 and 1427--1562.
+\href{https://www.goldbach.tech/api/v1/tasks/L-collatz-integer-single-tag}{Goldbach project, accepted refutation of FC6} (2026).
+
+\bibitem{RS}
+F. Ruskey and J. Sawada, \emph{An efficient algorithm for generating
+necklaces with fixed density},
+\href{https://doi.org/10.1137/S0097539798344112}{SIAM J. Comput.
+\textbf{29} (1999), 671--684}.
+\end{thebibliography}
+\end{document}

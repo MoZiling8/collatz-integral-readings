@@ -1,0 +1,73 @@
+/- Adapted from the FC6 proof by nero-oss (31c7958). Apache-2.0.
+   Changes: scaling lemma, all positive multiples and unbounded lengths.
+   See replay.py and THIRD_PARTY.md.
+   The original definitions of Good and Test are inserted without alteration. -/
+namespace FC
+
+theorem scaleWeight {R : Type*} [CommRing R] {d e : ℕ} {S Y : R}
+    (hed : e ∣ d)
+    (hw : let H := (e:R) * S
+          H * Y = H ∧ H * 2401 = 0) :
+    let H := (d:R) * S
+    H * Y = H ∧ H * 2401 = 0 := by
+  obtain ⟨q,rfl⟩ := hed
+  dsimp only at hw ⊢
+  rw [Nat.cast_mul, mul_comm (e:R), mul_assoc (q:R) (e:R) S]
+  constructor
+  · rw [mul_assoc (q:R) ((e:R)*S) Y, hw.1]
+  · rw [mul_assoc (q:R) ((e:R)*S) 2401, hw.2, mul_zero]
+
+-- INSERT_LIFTED_LEMMAS
+end FC
+
+namespace AuditFC6
+def Miss (n : ℕ) (s : Finset ℕ) : Prop := by
+  classical
+  exact ( -- INSERT_FROZEN_DEFINITIONS
+    Good n s ∧ ¬ D n s ∣ F n s 0 ∧ Test n s 1 1)
+
+theorem allMultiples {e d : ℕ}
+    (he : (4^7)^297675 + (3^7)^297675 = 2401*e)
+    (hdiv : e ∣ d) (hd : 0 < d) (ho : Odd d) (hc : Nat.Coprime 297675 (11*d)) :
+    let h := 7*(297675*(11*d))
+    Miss (4*h) (Anti.word h (FC.flagger d)) := by
+  intro h
+  let a := FC.flagger d
+  have hh : 0 < h := by unfold h; omega
+  have ht : Anti.offset h a ∣ 1 * (∑ i ∈ Finset.range (4*h), Anti.num h a i) := by
+    apply (Anti.denom_total a hh 1).mpr
+    rw [Nat.cast_one, mul_one]
+    exact FC.denomMultiple hdiv hd ho hc he
+  refine ⟨⟨by omega, Anti.sub a, by rw [Anti.mass]; omega, Anti.good a hh,
+      FC.primitive hd hc ho⟩, FC.nonint a hh, ?_⟩
+  intro J _ hJ
+  rcases Nat.eq_zero_or_pos J.card with hj|hj
+  · have : J = ∅ := Finset.card_eq_zero.mp hj
+    subst J
+    simpa [Anti.offset, Anti.num, Rot26.D, Rot26.F, Rot26.U] using ht
+  · obtain ⟨t, rfl⟩ := Finset.card_eq_one.mp (show J.card = 1 by omega)
+    simpa [Mirror.C, Anti.offset, Anti.num, Rot26.D, Rot26.F, Rot26.U] using
+      Anti.all_of_total a hh 1 ht t
+
+theorem unbounded (B : ℕ) :
+    ∃ (n : ℕ) (s : Finset ℕ), B < n ∧ Miss n s := by
+  obtain ⟨e,he,ho,hc,heq⟩ := FC.chooseD
+  let q := 2 * (297675 * B) + 1
+  have hq : 0 < q := by unfold q; omega
+  have oq : Odd q := ⟨297675 * B, rfl⟩
+  have cq : Nat.Coprime 297675 q := by
+    have ht : q % 297675 = 1 := by unfold q; omega
+    show Nat.gcd 297675 q = 1
+    rw [Nat.gcd_rec, ht]
+    decide
+  have cc : Nat.Coprime 297675 (11*(e*q)) := by
+    rw [← Nat.mul_assoc]
+    exact hc.mul_right cq
+  have hqle : q ≤ e*q := Nat.le_mul_of_pos_left q he
+  refine ⟨4*(7*(297675*(11*(e*q)))), _, ?_,
+    allMultiples heq (dvd_mul_right e q) (Nat.mul_pos he hq) (ho.mul oq) cc⟩
+  unfold q at *
+  omega
+end AuditFC6
+#print axioms AuditFC6.allMultiples
+#print axioms AuditFC6.unbounded

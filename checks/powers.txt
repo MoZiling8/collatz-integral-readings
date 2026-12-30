@@ -1,0 +1,11 @@
+DP vs independent exhaustive recurrence 510
+two gate intervals, m=1, width=1, u 1 costs [11, 12, 8, 4]
+two gate intervals, m=1, width=1, u 2 costs [22, 22, 13, 4]
+two gate intervals, m=1, width=1, u 3 costs [33, 32, 18, 4]
+two gate intervals, m=1, width=1, u 4 costs [44, 42, 23, 4]
+two gate intervals, m=1, width=1, u 5 costs [55, 52, 28, 4]
+two gate intervals, m=1, width=1, u 6 costs [66, 62, 33, 4]
+two gate intervals, m=1, width=1, u 7 costs [77, 72, 38, 4]
+two gate intervals, m=1, width=1, u 8 costs [88, 82, 43, 4]
+relaxed cases / circular starts 36 895372
+negative controls: no marker; short gate span. Passed.

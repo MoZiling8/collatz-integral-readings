@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper for the extensions and nero-oss for the original FC6 counterexample."
+type: software
+title: "Verification package for Integral first-order readings on exponentially many nonintegral Collatz cycles"
+authors:
+  - family-names: MoZiling8
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/MoZiling8/collatz-integral-readings"
+url: "https://github.com/MoZiling8/collatz-integral-readings/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: MoZiling8
+  title: "Integral first-order readings on exponentially many nonintegral Collatz cycles"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/MoZiling8/collatz-integral-readings/releases/download/v1.0.0/gates.pdf"
+  notes: "Primarily AI-generated research preprint extending the counterexample of nero-oss. Partial Lean verification. No independent human review claimed."
